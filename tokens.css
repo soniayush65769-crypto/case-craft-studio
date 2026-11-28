@@ -1,0 +1,85 @@
+/* ==========================================================================
+   CaseCraft Studio — Design Tokens & Theme Variables
+   ========================================================================== */
+
+:root {
+  /* Fonts */
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Studio Light Theme (Default) */
+  --bg-page: #f5f5f3;
+  --bg-surface: #ffffff;
+  --bg-elevated: #fafaf9;
+  --bg-muted: #ededeb;
+  --bg-canvas: #ecece8;
+  --dot-color: rgba(17, 18, 22, 0.11);
+
+  --text-primary: #111216;
+  --text-secondary: #525560;
+  --text-muted: #7c808d;
+  --text-inverse: #ffffff;
+
+  --border-subtle: rgba(17, 18, 22, 0.08);
+  --border-strong: rgba(17, 18, 22, 0.16);
+
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-soft: rgba(79, 70, 229, 0.1);
+  --accent-secondary: #ff5a36;
+  --accent-secondary-soft: rgba(255, 90, 54, 0.12);
+
+  --success: #10b981;
+  --success-soft: rgba(16, 185, 129, 0.12);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.14);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.12);
+
+  --shadow-xs: 0 1px 2px rgba(17, 18, 22, 0.05);
+  --shadow-sm: 0 2px 8px rgba(17, 18, 22, 0.06);
+  --shadow-md: 0 8px 24px rgba(17, 18, 22, 0.09);
+  --shadow-lg: 0 20px 50px rgba(17, 18, 22, 0.14);
+  --shadow-phone: 0 28px 60px -12px rgba(17, 18, 22, 0.34), 0 10px 24px -8px rgba(17, 18, 22, 0.18);
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  --nav-height: 64px;
+  --transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-base: 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --bg-page: #0d0e12;
+  --bg-surface: #15171e;
+  --bg-elevated: #1c1f29;
+  --bg-muted: #242834;
+  --bg-canvas: #090a0d;
+  --dot-color: rgba(255, 255, 255, 0.1);
+
+  --text-primary: #f4f5f7;
+  --text-secondary: #b0b5c3;
+  --text-muted: #787f92;
+  --text-inverse: #0d0e12;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.17);
+
+  --accent: #6366f1;
+  --accent-hover: #818cf8;
+  --accent-soft: rgba(99, 102, 241, 0.18);
+  --accent-secondary: #ff6b4a;
+  --accent-secondary-soft: rgba(255, 107, 74, 0.16);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.65);
+  --shadow-phone: 0 32px 68px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}

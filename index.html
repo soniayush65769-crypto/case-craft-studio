@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CaseCraft Studio — Custom Phone Cover Designer for All Brands &amp; Models</title>
+  <meta name="description" content="Design your own custom phone cover online for Apple iPhone, Samsung Galaxy, Google Pixel, OnePlus, Xiaomi, Vivo, OPPO, Nothing, Motorola &amp; any phone model.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/studio.css">
+</head>
+<body>
+  <!-- ======================================================================
+       Top Navigation Header
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#home" class="brand-logo" data-nav-view="home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+            <circle cx="10" cy="6.5" r="1.2" fill="currentColor"></circle>
+            <circle cx="13" cy="6.5" r="1.2" fill="currentColor"></circle>
+          </svg>
+        </span>
+        <span>CaseCraft</span>
+        <span class="brand-tag">Studio</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <button type="button" class="nav-link active" data-nav-view="home">Home</button>
+        <button type="button" class="nav-link" data-nav-view="studio">Cover Studio</button>
+        <button type="button" class="nav-link" data-nav-view="models">All Phone Models</button>
+        <button type="button" class="nav-link" data-nav-view="templates">Templates</button>
+        <button type="button" class="nav-link" data-nav-view="saved">
+          Saved <span class="nav-badge" id="nav-saved-count" style="display:none;">0</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-nav-view="studio">Start Designing</button>
+        <button type="button" class="icon-btn" id="btn-theme-toggle" aria-label="Toggle color theme">☾</button>
+        <button type="button" class="icon-btn" id="btn-open-cart" aria-label="Open shopping bag">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-count-pill" id="cart-count-pill" style="display:none;">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Quick Navigation Bar -->
+  <div class="mobile-subnav" style="display:none;overflow-x:auto;gap:6px;padding:8px 16px;background:var(--bg-surface);border-bottom:1px solid var(--border-subtle);" id="mobile-subnav">
+    <button type="button" class="filter-tab active" data-nav-view="home">Home</button>
+    <button type="button" class="filter-tab" data-nav-view="studio">Studio</button>
+    <button type="button" class="filter-tab" data-nav-view="models">Models</button>
+    <button type="button" class="filter-tab" data-nav-view="templates">Templates</button>
+    <button type="button" class="filter-tab" data-nav-view="saved">Saved</button>
+  </div>
+  <style>
+    @media (max-width: 980px) {
+      #mobile-subnav { display: flex !important; }
+    }
+  </style>
+
+  <!-- ======================================================================
+       VIEW 1: HOME LANDING & QUICK LAUNCHER
+       ====================================================================== -->
+  <section id="view-home" class="view-section active">
+    <div class="hero-section">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-pill">
+            <span class="pulse-dot"></span>
+            <span>Precision Cutouts for 45+ Models &amp; Custom Universal Fit</span>
+          </div>
+          <h1 class="hero-title">
+            Design Your Own <span class="gradient-text">Custom Phone Cover</span> in Minutes.
+          </h1>
+          <p class="hero-desc">
+            Upload photos, layer bold typography, mix procedural patterns &amp; vector stickers, inspect your case in 3D, and export print-ready artwork—tailored for every major smartphone brand and model.
+          </p>
+
+          <!-- Instant Brand & Model Launcher -->
+          <div class="hero-quick-launcher">
+            <select id="hero-brand-select" class="select-field" aria-label="Select phone brand"></select>
+            <select id="hero-model-select" class="select-field" aria-label="Select phone model"></select>
+            <button type="button" id="hero-launch-btn" class="btn btn-primary">Customize Now →</button>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <button type="button" class="btn btn-dark" data-nav-view="models">Browse All Brands &amp; Models</button>
+            <button type="button" class="btn btn-outline" data-nav-view="templates">Explore Cover Templates</button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat-item">
+              <strong>11+ Brands</strong>
+              <span>Apple, Samsung, Pixel, OnePlus &amp; more</span>
+            </div>
+            <div class="hero-stat-item">
+              <strong>6 Case Shells</strong>
+              <span>Matte, Clear, Tough, MagSafe, Leather, Eco</span>
+            </div>
+            <div class="hero-stat-item">
+              <strong>Print PNG Export</strong>
+              <span>Instant high-res download &amp; local save</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Hero Showcase -->
+        <div class="hero-showcase-stage" id="hero-showcase-stage">
+          <div class="hero-floating-card" id="hero-floating-card"></div>
+          <div class="hero-showcase-controls" id="hero-showcase-controls"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Supported Brands Strip -->
+    <div class="brands-strip">
+      <div class="brands-strip-inner">
+        <span style="font-family:var(--font-mono);font-size:0.76rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;">Supported Brands:</span>
+        <div id="home-brands-strip" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+      </div>
+    </div>
+
+    <!-- How the Cover Studio Works -->
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Workflow</div>
+          <h2 class="section-title">From Blank Shell to Studio-Grade Cover</h2>
+          <p class="section-subtitle">Built like a real hardware print studio right in your browser—zero setup, instant live cutouts, and accurate camera geometry.</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-nav-view="studio">Launch Studio →</button>
+      </div>
+
+      <div class="steps-grid">
+        <article class="feature-card">
+          <span class="feature-step-num">01 / PICK DEVICE</span>
+          <h3>Every Brand &amp; Exact Camera Island</h3>
+          <p>Select iPhone 16 Pro Max, Galaxy S25 Ultra, Pixel 9 Pro, OnePlus 13, Nothing (2a), Z Flip 6—or enter your own custom phone specs.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-step-num">02 / CREATE ARTWORK</span>
+          <h3>Upload Photos, Text &amp; Stickers</h3>
+          <p>Drag, resize, rotate, and layer personal photos with live filters, custom typography, gradients, and 20+ vector stickers with snap alignment.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-step-num">03 / INSPECT &amp; EXPORT</span>
+          <h3>3D Tilt Preview &amp; Print Export</h3>
+          <p>Check safe bleed guides &amp; camera overlap alerts, inspect in 3D perspective, save to your gallery, download high-res PNGs, or add to bag.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       VIEW 2: INTERACTIVE COVER STUDIO WORKSPACE
+       ====================================================================== -->
+  <section id="view-studio" class="view-section">
+    <div class="studio-workspace">
+      <!-- Left Tool Rail -->
+      <aside class="studio-rail" aria-label="Design Tools">
+        <button type="button" class="rail-btn active" data-studio-tab="device">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><circle cx="12" cy="18" r="1"></circle></svg>
+          <span>Phone</span>
+        </button>
+        <button type="button" class="rail-btn" data-studio-tab="bg">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg>
+          <span>Canvas</span>
+        </button>
+        <button type="button" class="rail-btn" data-studio-tab="upload">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+          <span>Photos</span>
+        </button>
+        <button type="button" class="rail-btn" data-studio-tab="text">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+          <span>Text</span>
+        </button>
+        <button type="button" class="rail-btn" data-studio-tab="stickers">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.5 5.8 21 7 14 2 9.3 9 8.5 12 2"></polygon></svg>
+          <span>Stickers</span>
+        </button>
+      </aside>
+
+      <!-- Tool Drawer -->
+      <aside class="studio-drawer">
+        <div class="drawer-tab-header">
+          <h2 id="drawer-tab-title">Device &amp; Case Shell</h2>
+          <p id="drawer-tab-desc">Choose any phone brand, model, protection &amp; bumper.</p>
+        </div>
+
+        <div class="drawer-scroll">
+          <!-- TAB 1: DEVICE & SHELL -->
+          <div class="tool-pane active" id="pane-device">
+            <div class="control-group">
+              <label class="control-label">Brand &amp; Model Search</label>
+              <select id="studio-brand-filter" class="select-field"></select>
+              <input type="search" id="studio-model-search" class="input-field" placeholder="Search iPhone, Galaxy, Pixel, Nord...">
+              <div class="studio-model-list" id="studio-model-list"></div>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-studio-custom-model">+ Add Any Custom Phone Model</button>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label">Case Type &amp; Finish</label>
+              <div class="case-type-grid" id="studio-case-types"></div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label">Bumper Frame Color</label>
+              <div class="swatch-grid" id="studio-bumper-swatches"></div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label">MagSafe Magnetic Ring (+$4)</label>
+              <select id="studio-magsafe-select" class="select-field">
+                <option value="none">None</option>
+                <option value="white">Crisp White Ring</option>
+                <option value="black">Stealth Black Ring</option>
+                <option value="frost">Frosted Metallic Ring</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- TAB 2: BACKGROUND & PATTERNS -->
+          <div class="tool-pane" id="pane-bg">
+            <div class="control-group">
+              <label class="control-label">Solid Colors &amp; Clear</label>
+              <div class="swatch-grid" id="studio-solid-swatches"></div>
+              <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
+                <input type="color" id="bg-custom-picker" value="#4f46e5" style="width:38px;height:32px;border:none;background:none;cursor:pointer;">
+                <span style="font-size:0.78rem;color:var(--text-secondary);">Custom Solid Color</span>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label">Gradient Presets</label>
+              <div class="swatch-grid" id="studio-grad-presets" style="grid-template-columns:repeat(4,1fr);"></div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px;">
+                <input type="color" id="grad-color-1" class="input-field" style="height:32px;padding:2px;" title="Start Color">
+                <input type="color" id="grad-color-2" class="input-field" style="height:32px;padding:2px;" title="Mid Color">
+                <input type="color" id="grad-color-3" class="input-field" style="height:32px;padding:2px;" title="End Color">
+              </div>
+              <label class="control-label" style="margin-top:4px;">Angle</label>
+              <input type="range" id="grad-angle-slider" class="range-slider" min="0" max="360" value="140">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label">Vector Patterns</label>
+              <div class="pattern-grid" id="studio-pattern-grid"></div>
+              <div style="display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-top:6px;">
+                <input type="color" id="pattern-color-input" value="#ffffff" style="width:36px;height:30px;border:none;background:none;cursor:pointer;">
+                <input type="range" id="pattern-opacity-slider" class="range-slider" min="5" max="85" value="20" title="Pattern Opacity">
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: PHOTOS & CURATED ART -->
+          <div class="tool-pane" id="pane-upload">
+            <div class="control-group">
+              <label class="control-label">Upload Your Photo</label>
+              <div class="upload-dropzone" id="upload-dropzone">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" style="margin:0 auto;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                <p>Click or Drop Image Here</p>
+                <small>PNG, JPG, WebP, SVG • Instant local preview</small>
+                <input type="file" id="image-upload-input" accept="image/*" hidden>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label">Curated Studio Artworks</label>
+              <div class="asset-thumb-grid" id="studio-curated-art-grid"></div>
+            </div>
+          </div>
+
+          <!-- TAB 4: TYPOGRAPHY -->
+          <div class="tool-pane" id="pane-text">
+            <div class="control-group">
+              <label class="control-label">Your Text / Monogram</label>
+              <textarea id="text-edit-content" class="input-field" rows="2" placeholder="Name, initials, or quote...">CASE STUDIO</textarea>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label">Font Style</label>
+              <select id="text-font-select" class="select-field"></select>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div class="control-group">
+                <label class="control-label">Text Color</label>
+                <input type="color" id="text-color-input" class="input-field" value="#ffffff" style="height:36px;padding:2px;">
+              </div>
+              <div class="control-group">
+                <label class="control-label">Outline Color</label>
+                <input type="color" id="text-stroke-input" class="input-field" value="#111216" style="height:36px;padding:2px;">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label">Outline Width</label>
+              <input type="range" id="text-stroke-width" class="range-slider" min="0" max="4" step="0.5" value="0">
+            </div>
+
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:600;cursor:pointer;">
+              <input type="checkbox" id="text-badge-check">
+              <span>Add Contrast Pill Background</span>
+            </label>
+
+            <button type="button" id="btn-add-text-layer" class="btn btn-primary">+ Add Text to Cover</button>
+          </div>
+
+          <!-- TAB 5: STICKERS -->
+          <div class="tool-pane" id="pane-stickers">
+            <div class="control-group">
+              <label class="control-label">Category</label>
+              <select id="studio-sticker-filter" class="select-field">
+                <option value="all">All Vector Stickers</option>
+                <option value="y2k">Aesthetic &amp; Y2K</option>
+                <option value="cosmos">Nature &amp; Cosmos</option>
+                <option value="tech">Street &amp; Tech</option>
+              </select>
+            </div>
+            <div class="asset-thumb-grid" id="studio-sticker-grid"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Interactive Canvas Stage -->
+      <main class="studio-stage" id="studio-stage">
+        <div class="stage-top-bar">
+          <div class="stage-pill" id="stage-model-badge">Apple iPhone 16 Pro</div>
+          <div class="stage-pill camera-warning-pill" id="camera-overlap-warning" style="display:none;">
+            ⚠ Layer overlaps camera island
+          </div>
+        </div>
+
+        <div class="stage-perspective-wrap" id="stage-perspective-wrap">
+          <div class="phone-assembly" id="phone-assembly">
+            <!-- Hardware Side Buttons -->
+            <span class="side-btn" style="left:-3px;top:92px;height:24px;"></span>
+            <span class="side-btn" style="left:-3px;top:128px;height:40px;"></span>
+            <span class="side-btn" style="left:-3px;top:176px;height:40px;"></span>
+            <span class="side-btn" style="right:-3px;top:140px;height:56px;"></span>
+
+            <div class="phone-bumper" id="phone-bumper">
+              <div class="cover-artboard" id="cover-artboard">
+                <div class="artboard-bg-layer" id="artboard-bg-layer"></div>
+                <div class="artboard-pattern-layer" id="artboard-pattern-layer"></div>
+                <div class="artboard-layers-root" id="artboard-layers-root"></div>
+                <div class="artboard-magsafe-layer" id="artboard-magsafe-layer"></div>
+                <div class="artboard-finish-overlay" id="artboard-finish-overlay"></div>
+                <div class="artboard-camera-overlay" id="artboard-camera-overlay"></div>
+                <div class="artboard-guides-overlay" id="artboard-guides-overlay">
+                  <div class="bleed-guide-rect" style="display:none;"></div>
+                  <div class="snap-line-v" id="snap-line-v"></div>
+                  <div class="snap-line-h" id="snap-line-h"></div>
+                </div>
+                <!-- Interactive Selection Box -->
+                <div class="selection-overlay-box" id="selection-overlay-box">
+                  <div class="sel-rotate-stem"></div>
+                  <div class="sel-handle rot" data-handle="rot" title="Rotate"></div>
+                  <div class="sel-handle nw" data-handle="nw"></div>
+                  <div class="sel-handle ne" data-handle="ne"></div>
+                  <div class="sel-handle sw" data-handle="sw"></div>
+                  <div class="sel-handle se" data-handle="se"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Bottom Canvas Toolbar -->
+        <div class="stage-bottom-bar">
+          <button type="button" class="stage-tool-btn" id="btn-undo" title="Undo (Ctrl+Z)">↶ Undo</button>
+          <button type="button" class="stage-tool-btn" id="btn-redo" title="Redo (Ctrl+Y)">↷ Redo</button>
+          <span class="stage-divider"></span>
+          <button type="button" class="stage-tool-btn" id="btn-toggle-guides">Guides</button>
+          <button type="button" class="stage-tool-btn" id="btn-toggle-tilt">3D View</button>
+          <button type="button" class="stage-tool-btn" id="btn-cycle-backdrop">Backdrop</button>
+          <span class="stage-divider"></span>
+          <button type="button" class="stage-tool-btn" id="btn-randomize-design">✨ Inspire</button>
+          <button type="button" class="stage-tool-btn" id="btn-reset-canvas">Clear</button>
+        </div>
+      </main>
+
+      <!-- Right Inspector, Layers & Export Panel -->
+      <aside class="studio-inspector">
+        <div class="inspector-scroll">
+          <div class="inspector-card">
+            <h3>Selected Element</h3>
+            <div id="selected-layer-props"></div>
+          </div>
+
+          <div class="inspector-card">
+            <h3>Layer Stack</h3>
+            <div class="layer-list" id="studio-layer-list"></div>
+          </div>
+
+          <div class="inspector-card">
+            <h3>Export &amp; Save</h3>
+            <div class="action-btn-row">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-export-mockup">Mockup PNG</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-export-print">Print PNG</button>
+            </div>
+            <button type="button" class="btn btn-dark btn-sm" id="btn-save-design">★ Save to My Designs</button>
+          </div>
+        </div>
+
+        <div class="inspector-footer">
+          <div style="font-size:0.76rem;color:var(--text-secondary);" id="inspector-spec-summary">Apple iPhone 16 Pro • Slim Matte</div>
+          <div class="price-summary-row">
+            <span style="font-size:0.85rem;color:var(--text-muted);font-weight:600;">Total</span>
+            <strong id="inspector-total-price">$24.00</strong>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-add-to-cart" style="width:100%;">Add Custom Cover to Bag</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       VIEW 3: ALL PHONE BRANDS & MODELS DIRECTORY
+       ====================================================================== -->
+  <section id="view-models" class="view-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Universal Hardware Catalog</div>
+          <h2 class="section-title">All Supported Phone Brands &amp; Models</h2>
+          <p class="section-subtitle">Every model features accurate proportions and camera island geometry. Can't find yours? Add any phone model in seconds.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-nav-custom-model">+ Custom Any-Phone Spec</button>
+      </div>
+
+      <div class="directory-toolbar">
+        <div class="brand-filter-tabs" id="directory-brand-tabs"></div>
+        <div class="search-box-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="search" class="input-field" id="directory-search-input" placeholder="Search brand or model (e.g. Pixel 9, Ultra, Nord)...">
+        </div>
+      </div>
+
+      <div class="models-grid" id="models-directory-grid"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       VIEW 4: EDITABLE TEMPLATES GALLERY
+       ====================================================================== -->
+  <section id="view-templates" class="view-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Curated Presets</div>
+          <h2 class="section-title">Remixable Studio Templates</h2>
+          <p class="section-subtitle">Click any template to open all its editable colors, patterns, stickers, and typography for your chosen phone model.</p>
+        </div>
+      </div>
+
+      <div class="templates-grid" id="templates-gallery-grid"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       VIEW 5: MY SAVED DESIGNS GALLERY
+       ====================================================================== -->
+  <section id="view-saved" class="view-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Personal Workspace</div>
+          <h2 class="section-title">My Saved Cover Designs</h2>
+          <p class="section-subtitle">Stored locally in your browser so you can revisit, edit, or export your creations anytime.</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-nav-view="studio">+ Create New Cover</button>
+      </div>
+
+      <div class="templates-grid" id="saved-designs-grid"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SLIDE-OVER CART DRAWER
+       ====================================================================== -->
+  <div class="drawer-backdrop" id="cart-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping Bag">
+    <div class="drawer-header">
+      <h2>Your Studio Bag</h2>
+      <button type="button" class="icon-btn" id="btn-close-cart" aria-label="Close bag">✕</button>
+    </div>
+    <div class="drawer-body" id="cart-items-list"></div>
+    <div class="drawer-footer">
+      <div style="display:flex;gap:8px;align-items:center;">
+        <input type="text" id="cart-promo-input" class="input-field" placeholder="Promo code (try STUDIO15)">
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:0.88rem;color:var(--text-secondary);">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">$0.00</span>
+      </div>
+      <div id="cart-discount-row" style="display:none;justify-content:space-between;font-size:0.88rem;color:var(--success);font-weight:600;">
+        <span>Promo (STUDIO15 - 15%)</span>
+        <span id="cart-discount-val">-$0.00</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:1.08rem;font-weight:700;">
+        <span>Total</span>
+        <span id="cart-total">$0.00</span>
+      </div>
+      <button type="button" class="btn btn-primary" id="btn-open-checkout" style="width:100%;">Proceed to Checkout →</button>
+    </div>
+  </aside>
+
+  <!-- ======================================================================
+       MODAL: ADD ANY CUSTOM PHONE MODEL
+       ====================================================================== -->
+  <div class="modal-overlay" id="custom-model-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Add Any Phone Brand &amp; Model</h3>
+        <button type="button" class="icon-btn" id="btn-close-custom-modal">✕</button>
+      </div>
+      <p style="margin:0 0 16px;font-size:0.88rem;color:var(--text-secondary);">
+        Don't see your exact device? Enter your brand, model name, screen size, and camera cutout shape to generate a custom cover studio template instantly.
+      </p>
+      <form id="custom-model-form" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="control-group">
+          <label class="control-label">Brand Name</label>
+          <input type="text" id="custom-brand-input" class="input-field" placeholder="e.g. Nothing, Fairphone, Tecno, Infinix, Google..." required>
+        </div>
+        <div class="control-group">
+          <label class="control-label">Phone Model Name</label>
+          <input type="text" id="custom-model-input" class="input-field" placeholder="e.g. Fairphone 5, Camon 30 Premier..." required>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="control-group">
+            <label class="control-label">Screen Size (inches)</label>
+            <input type="number" id="custom-screen-input" class="input-field" min="4.0" max="8.5" step="0.1" value="6.7" required>
+          </div>
+          <div class="control-group">
+            <label class="control-label">Camera Island Style</label>
+            <select id="custom-camera-select" class="select-field"></select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top:6px;">Generate Custom Cover &amp; Open Studio →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL: CHECKOUT DEMO
+       ====================================================================== -->
+  <div class="modal-overlay" id="checkout-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Studio Order Checkout</h3>
+        <button type="button" class="icon-btn" id="btn-close-checkout">✕</button>
+      </div>
+      <div id="checkout-form-view">
+        <form id="checkout-form" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="control-group">
+            <label class="control-label">Full Name</label>
+            <input type="text" class="input-field" placeholder="Alex Mercer" required>
+          </div>
+          <div class="control-group">
+            <label class="control-label">Email for Print Proof</label>
+            <input type="email" class="input-field" placeholder="alex@example.com" required>
+          </div>
+          <div class="control-group">
+            <label class="control-label">Shipping Address</label>
+            <input type="text" class="input-field" placeholder="42 Studio Street, Apt 4B" required>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border-subtle);margin-top:4px;">
+            <span style="font-weight:600;">Order Total</span>
+            <strong id="checkout-total-label" style="font-family:var(--font-display);font-size:1.25rem;">$0.00</strong>
+          </div>
+          <button type="submit" class="btn btn-primary">Place Custom Order (Demo)</button>
+        </form>
+      </div>
+      <div id="checkout-success-view" style="display:none;text-align:center;padding:18px 8px;">
+        <div style="width:54px;height:54px;border-radius:50%;background:var(--success-soft);color:var(--success);display:grid;place-items:center;margin:0 auto 14px;font-size:1.6rem;">✓</div>
+        <h3 style="margin:0 0 8px;font-family:var(--font-display);">Order Confirmed!</h3>
+        <p style="margin:0 0 12px;color:var(--text-secondary);font-size:0.9rem;">
+          Your custom phone cover print job <strong id="checkout-order-id" style="font-family:var(--font-mono);">CC-100000</strong> has been queued.
+        </p>
+        <button type="button" class="btn btn-dark" id="btn-checkout-done">Back to Studio</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Application Scripts (Order matters; works cleanly on both file:// and http://) -->
+  <script defer src="js/data/phoneCatalog.js"></script>
+  <script defer src="js/data/assets.js"></script>
+  <script defer src="js/engine/phoneRenderer.js"></script>
+  <script defer src="js/engine/exportEngine.js"></script>
+  <script defer src="js/state/store.js"></script>
+  <script defer src="js/studio/canvasController.js"></script>
+  <script defer src="js/ui/views.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
